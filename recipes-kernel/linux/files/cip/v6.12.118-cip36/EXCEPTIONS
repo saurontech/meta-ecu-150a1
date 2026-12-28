@@ -1,0 +1,6 @@
+# action commit patch reason
+skip 0f16792fc83b 0491-bitfield-Add-FIELD_MODIFY-helper.patch Already applied (git am -3: No changes): a93ea6d71f14 bitfield: Add FIELD_MODIFY() helper
+adapt 937587d9156c 0092-PCI-Add-enable_device-and-disable_device-callbacks-f.patch NXP adds two host bridge callbacks at the same place; keep both.
+skip 80cf19d6d225 0302-drm-bridge-nwl-dsi-Cleanup-endpoint-mux-control-sele.patch Not applicable as is: NXP rewrote the input selection for four sources and keeps the selected one in use_dcss; this patch changes no behaviour.
+skip 809139630369 0303-drm-bridge-nwl-dsi-Limit-LCDIF-specific-sync-overrid.patch Already in the vendor base: NXP forces active high sync only for LCDIF and uses active low for the other inputs, as in lf-6.18.y.
+adapt 92ac18f7de67 0337-vhost-vsock-size-receive-SKBs-from-declared-payload.patch NXP adds a Xen variant of the iterator setup here; keep it with the CIP change.

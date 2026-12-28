@@ -1,0 +1,12 @@
+# action commit patch reason
+skip 533bd1c1e2ca 0748-media-amphion-Clear-last_buffer_dequeued-flag-for-DE.patch Already applied (git am -3: No changes): d3e661a9b674 MA-23268-5: media: amphion: clear last_buffer_dequeued fl
+refresh 4ff5b0fd1faa 1000-media-amphion-Drop-min_queued_buffers-assignment.patch Context changed by NXP; merged by git 3-way
+adapt fb14cb9a1cd6 0007-pmdomain-imx8mp-blk-ctrl-Keep-gpc-power-domain-on-fo.patch Context: NXP replaced the interconnect paths by its own NoC settings, so num_paths is not there. The change itself is the CIP one, as in lf-6.18.y.
+skip b8ea101959ab 0008-pmdomain-imx-gpcv2-Fix-the-imx8mm-gpu-hang-due-to-wr.patch Already in the vendor base: NXP fixes the same GPU hang in aedba4bbc044 (LF-11441-01) by powering GPUMIX and its ADB400 port together with the GPU domain; lf-6.18.y keeps the NXP version.
+skip e142106ee355 0009-pmdomain-imx8mp-blk-ctrl-Keep-usb-phy-power-domain-o.patch Already in the vendor base: NXP sets GENPD_FLAG_ACTIVE_WAKEUP for both USB PHY domains and copies the flags to genpd (1fd801b8c098, LF-7890-1).
+adapt 0ecce3512344 0537-mfd-simple-mfd-i2c-Add-MAX77705-support.patch Context: NXP has two more compatible strings (6f8979fc4456) in the same table. Keep them next to the CIP entries.
+refresh 5614db619980 0538-mfd-simple-mfd-i2c-Add-compatible-strings-for-Layers.patch Context changed by NXP; merged by git 3-way
+refresh 02302482205a 0540-mfd-simple-mfd-i2c-Keep-compatible-strings-in-alphab.patch Context changed by NXP; merged by git 3-way
+adapt 68feac21bd4d 0552-dmaengine-fsl-edma-don-t-explicitly-disable-clocks-i.patch Context: NXP also disables its dmaclk here. That clock comes from devm_clk_get_enabled() too, so the manual disable has the same bug; remove both. The function is now the same as in CIP.
+adapt 9824db3eadb3 0870-mailbox-imx-Skip-the-suspend-flag-for-i.MX7ULP.patch Context: NXP added the xBUF member at the same place. Keep both members, as in lf-6.18.y.
+adapt 6ad50d3a1670 0980-Revert-PCI-qcom-Enable-MSI-interrupts-together-with-.patch Context: NXP also enables the link down interrupt (e94f35f32d65). Keep it and remove the MSI bits as CIP does, also where NXP writes the mask again after a slot reset.

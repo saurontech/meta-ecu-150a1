@@ -1,0 +1,27 @@
+From 067b2a81f57254938e8695b7c0d61060c1b16ae9 Mon Sep 17 00:00:00 2001
+From: Wade Lin <varyccgo@gmail.com>
+Date: Mon, 28 Dec 2026 08:39:33 +0000
+Subject: [PATCH] spi: nxp-fspi: read nxp,fspi-individual-mode through fwnode
+
+"spi: nxp-fspi: Propagate fwnode in ACPI case as well" removes the
+local variable np from nxp_fspi_probe(). NXP's code for the property
+nxp,fspi-individual-mode still uses it, so the driver does not build.
+
+Read the property through fwnode instead, as NXP lf-6.18.y does.
+---
+ drivers/spi/spi-nxp-fspi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-nxp-fspi.c b/drivers/spi/spi-nxp-fspi.c
+index 099277110d1d..3dcee1dee675 100644
+--- a/drivers/spi/spi-nxp-fspi.c
++++ b/drivers/spi/spi-nxp-fspi.c
+@@ -1452,7 +1452,7 @@ static int nxp_fspi_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	/* check if the controller work in combination or individual mode */
+-	f->individual_mode = of_property_read_bool(np,
++	f->individual_mode = fwnode_property_read_bool(fwnode,
+ 						   "nxp,fspi-individual-mode");
+ 
+ 	ret = devm_mutex_init(dev, &f->lock);

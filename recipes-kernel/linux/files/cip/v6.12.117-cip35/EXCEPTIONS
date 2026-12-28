@@ -1,0 +1,7 @@
+# action commit patch reason
+refresh 9bb694ebe1e9 0838-driver-core-take-parent-lock-on-deferred-probe.patch Context changed by NXP; merged by git 3-way
+adapt e03cc27080c9 0058-gpio-mxc-fix-wakeup_pads-bit-operations.patch NXP saves a copy of wakeup_pads for its i.MX8QM suspend workaround; keep it with the same type as the CIP field.
+adapt 9d225297088a 0314-spi-nxp-fspi-disable-runtime-PM-on-probe-failures.patch NXP cleans up with a devm action at the end of probe; keep it and add the CIP error path for the failures before it.
+skip 90c9d66e6173 0785-watchdog-rzv2h-Obtain-clock-divider-and-timeout-valu.patch Not applicable as is: CIP resolved the conflict by hand in merge 32bfa5bccce1; cip-replay.sh stops here on plain CIP too. CIP already had this support in the driver.
+skip d540147cb470 0786-watchdog-rzv2h-Add-support-for-configurable-count-cl.patch Not applicable as is: CIP resolved the conflict by hand in merge 32bfa5bccce1; cip-replay.sh stops here on plain CIP too. CIP already had this support in the driver.
+refresh 96ad5311ff75 0787-watchdog-rzv2h-Avoid-division-by-zero.patch Context changed by NXP; merged by git 3-way

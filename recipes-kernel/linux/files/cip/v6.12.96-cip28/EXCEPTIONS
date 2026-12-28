@@ -1,0 +1,4 @@
+# action commit patch reason
+refresh 9bcb59a45302 0130-PCI-imx6-Fix-IMX6SX_GPR12_PCIE_TEST_POWERDOWN-handli.patch Context changed by NXP; merged by git 3-way
+adapt cea7302d5d05 0296-crypto-caam-use-print_hex_dump_devel-to-guard-key-he.patch NXP sets the key details before the dump in skcipher_setkey(); keep that and use print_hex_dump_devel() for the dump, as in lf-6.18.y.
+local - local-0001-PCI-imx6-Drop-the-removed-enable_ref_clk-callback-fr.patch NXP's IMX6SX_EP entry still used the callback that CIP removed.

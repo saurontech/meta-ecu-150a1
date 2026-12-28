@@ -1,0 +1,5 @@
+# action commit patch reason
+skip abc1f0dabe50 0188-dmaengine-fsl-edma-fix-channel-parameter-config-for-.patch Already applied (git am -3: No changes): c5eccb458aa1 LF-14557 dmaengine: fsl-edma: modify the channel paramete
+adapt 7c78ffe0f95b 0020-arm64-defconfig-Enable-PCIe-for-the-Renesas-RZ-G3S-S.patch Context: NXP added CONFIG_PCI_IMX6_EP next to the new line. Keep both.
+adapt 9a6086d2a828 0028-driver-core-platform-use-generic-driver_override-inf.patch NXP reverted the part of simple-pm-bus that uses driver_override (7b19663ff34a), so there is nothing to convert in this file. lf-6.18.y keeps that revert. The rest is unchanged.
+adapt a2008925ed73 0225-media-nxp-imx8-isi-Fix-streaming-cleanup-on-release.patch NXP had worked around the same problem with two checks in the old streamon and release functions. The CIP patch removes these functions; take the CIP version, as in lf-6.18.y.

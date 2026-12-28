@@ -1,0 +1,3 @@
+# action commit patch reason
+refresh 77365382585b 0391-drm-imx-tve-fix-probe-device-leak.patch Context changed by NXP; merged by git 3-way
+adapt ce358252a943 0135-dmaengine-fsl-edma-Fix-clk-leak-on-alloc_chan_resour.patch NXP has a second error path for the error interrupt and also releases the power domain. Disable the channel clock in both paths, and only when the channel has one (FSL_EDMA_DRV_HAS_CHCLK), as in lf-6.18.y.

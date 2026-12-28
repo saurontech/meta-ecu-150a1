@@ -1,0 +1,3 @@
+# action commit patch reason
+refresh cca96fd4837f 0172-mtd-spi-nor-macronix-Add-post_sfdp-fixups-for-Quad-I.patch Context changed by NXP; merged by git 3-way
+adapt a3c7f9470ecf 0236-Documentation-ioctl-number-Extend-Include-File-colum.patch NXP adds the caam_keygen.h entry in the same table; take the CIP table and add the NXP entry with the new column width.

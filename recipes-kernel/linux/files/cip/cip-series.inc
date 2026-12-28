@@ -20,6 +20,7 @@ CIP_BATCHES = " \
     v6.12.95-cip27 \
     v6.12.96-cip28 \
     v6.12.101-cip29 \
+    v6.12.104-cip30 \
 "
 # Stable version of the last folder
-LINUX_VERSION:imx8mq-ecu150a1 = "6.12.101"
+LINUX_VERSION:imx8mq-ecu150a1 = "6.12.104"

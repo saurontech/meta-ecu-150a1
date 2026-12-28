@@ -1,0 +1,6 @@
+# action commit patch reason
+refresh bc49d5a3c049 0189-gpio-mxc-map-Both-Edge-pad-wakeup-to-Rising-Edge.patch Context changed by NXP; merged by git 3-way
+refresh 7a5082db69e6 0371-arm64-dts-imx93-9x9-qsb-change-usdhc-tuning-step-for.patch Context changed by NXP; merged by git 3-way
+skip fdaa12c6682c 0056-net-enetc-check-whether-the-RSS-algorithm-is-Toeplit.patch Already in the vendor base: enetc_set_rxfh() has the same check and also prints a message.
+adapt 3086374e8bc7 0302-pmdomain-imx8mp-blk-ctrl-Keep-the-NOC_HDCP-clock-ena.patch NXP's notifier already turns on all HDMI clocks, bit 11 included, and its power_off does not touch them. Only the HDCP case in power_on is left to remove, as in lf-6.18.y.
+skip 42e3ff61bbd6 0370-arm64-dts-imx8mq-Set-the-correct-gpu_ahb-clock-frequ.patch Already in the vendor base: NXP replaces the gpu node with gpu3d, whose AHB clock is already 400 MHz.

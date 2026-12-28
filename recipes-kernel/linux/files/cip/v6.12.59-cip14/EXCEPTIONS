@@ -1,0 +1,11 @@
+# action commit patch reason
+skip 9c52bf5819c4 0038-ASoC-fsl_sai-fix-bit-order-for-DSD-format.patch Already applied (git am -3: No changes): f2535201fb57 LF-16338-1: ASoC: fsl_sai: fix bit order for DSD format
+refresh 41edf187dd24 0196-media-amphion-Delete-v4l2_fh-synchronously-in-.relea.patch Context changed by NXP; merged by git 3-way
+skip 6bd92bdc4366 0471-clk-scmi-Add-duty-cycle-ops-only-when-duty-cycle-is-.patch Already applied (git am -3: No changes): 4092be64538a LF-14737 clk: scmi: skip duty cycle ops for imx9
+refresh 7cf99e92c2ca 0572-arm64-defconfig-Enable-RZ-V2H-P-USB2-PHY-controller-.patch Context changed by NXP; merged by git 3-way
+skip 031e00249e9e 0685-net-dsa-sja1105-fix-kasan-out-of-bounds-warning-in-s.patch Already applied (git am -3: No changes): 9a420e99e54d net: dsa: sja1105: fix kasan out-of-bounds warning in sja
+adapt 740bfb80ac59 0204-net-stmmac-Check-stmmac_hw_setup-in-stmmac_resume.patch Take the new error check. Keep NXP's wol_resume_reset flag (0a8cf208edf5, LF-7076), which tells mac_link_up() that the hardware setup is done, and set it only after the setup succeeded. NXP also does not call stmmac_clear_descriptors() here (e2ecce70ca17).
+adapt 5a46feb45873 0225-iio-adc-imx93_adc-load-calibrated-values-even-calibr.patch NXP already has the same change (68e9f6812669, LF-14993) with small differences in a comment, braces and a hex constant. Use the CIP version, so the file is identical to CIP.
+adapt 598e9fc58aa9 0296-PCI-imx6-Enable-the-Vaux-supply-if-available.patch Context only: NXP reworked the vpcie regulator code next to it. Add the same code before it, as in NXP lf-6.18.y.
+skip e014ff9ec18d 0307-net-dsa-felix-support-phy-mode-10g-qxgmii.patch Already covered: NXP supports 10g-qxgmii in felix (b0d3c1d27feb), and felix.h and the VSC9959 port modes are identical. NXP's felix_phylink_get_caps() advertises every mode that the port supports (58512054336f), so usxgmii ports also accept 10g-qxgmii.
+skip 082dbb39af03 0350-crypto-caam-double-the-entropy-delay-interval-for-re.patch Already in the vendor base: 9439dddea5b0 (LF-14880-1) makes the same two changes in caam_ctrl_rng_init().

@@ -1,0 +1,4 @@
+# action commit patch reason
+refresh 1cc0bdb01b4b 0148-firmware-arm_scmi-imx-Validate-MISC-control-response.patch Context changed by NXP; merged by git 3-way
+adapt 0dd417e8ca7c 0065-watchdog-rz-Discard-pm_runtime_put-return-values.patch CIP has a newer rzv2h driver with other lines around the call; same change as CIP.
+adapt 534e80de9a35 0066-watchdog-rzv2h-Use-pm_runtime_put_sync.patch CIP has a newer rzv2h driver with other lines around the call; same change as CIP.

@@ -1,0 +1,137 @@
+From 0ef4387e89010739856375a956a2f42ebf35cf9f Mon Sep 17 00:00:00 2001
+From: "Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>
+Date: Fri, 21 Aug 2026 16:15:41 +0300
+Subject: [PATCH] net: stmmac: address non-LPI resume failures properly
+
+commit ef43e5132895ad59b45e38855d32e966bb7434d9 upstream.
+
+The Synopsys Designware GMAC core databook requires all clocks to be
+active in order to complete software reset, which we perform during
+resume.
+
+However, IEEE 802.3 allows a PHY to stop its clocks when placed in
+low-power mode, which happens when the system is suspended and WoL
+is not enabled.
+
+As an attempt to work around this, commit 36d18b5664ef ("net: stmmac:
+start phylink instance before stmmac_hw_setup()") started phylink
+early, but this has the side effect that the mac_link_up() method may
+be called before or during the initialisation of GMAC hardware.
+
+We also have the socfpga glue driver directly calling phy_resume()
+also as an attempt to work around this.
+
+In a previous commit, phylink_prepare_resume() has been introduced
+to give MAC drivers a way to ensure that the PHY is resumed prior to
+their initialisation of their MAC hardware. This commit adds the call,
+and moves the phylink_resume() call back to where it should be before
+the aforementioned commit.
+
+Signed-off-by: Russell King (Oracle) <rmk+kernel@armlinux.org.uk>
+Link: https://patch.msgid.link/E1tvO6a-008Vjh-FG@rmk-PC.armlinux.org.uk
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Signed-off-by: Pavel Machek <pavel@nabladev.com>
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h  |  1 -
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 39 +++++++------------
+ 2 files changed, 14 insertions(+), 26 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index 69093fe0e61e..072dc55371ee 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -291,7 +291,6 @@ struct stmmac_priv {
+ 
+ 	int speed;
+ 	bool mdio_rst_after_resume;
+-	bool wol_resume_reset;
+ 	unsigned int flow_ctrl;
+ 	unsigned int pause;
+ 	struct mii_bus *mii;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 6c82311c2d7f..c7e47205e877 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -1047,19 +1047,6 @@ static void stmmac_mac_link_down(struct phylink_config *config,
+ 		stmmac_fpe_link_state_handle(priv, false);
+ }
+ 
+-static void stmmac_wait_wol_resume_reset(struct stmmac_priv *priv)
+-{
+-	unsigned long orig_jiffies = jiffies;
+-
+-	while (!priv->wol_resume_reset) {
+-		if (time_after(jiffies, orig_jiffies + msecs_to_jiffies(100))) {
+-			netdev_dbg(priv->dev, "wait wol resume reset timeout\n");
+-			break;
+-		}
+-		schedule();
+-	}
+-}
+-
+ static void stmmac_mac_link_up(struct phylink_config *config,
+ 			       struct phy_device *phy,
+ 			       unsigned int mode, phy_interface_t interface,
+@@ -1074,8 +1061,6 @@ static void stmmac_mac_link_up(struct phylink_config *config,
+ 	    priv->plat->serdes_powerup)
+ 		priv->plat->serdes_powerup(priv->dev, priv->plat->bsp_priv);
+ 
+-	stmmac_wait_wol_resume_reset(priv);
+-
+ 	old_ctrl = readl(priv->ioaddr + MAC_CTRL_REG);
+ 	ctrl = old_ctrl & ~priv->hw->link.speed_mask;
+ 
+@@ -7589,8 +7574,6 @@ int stmmac_dvr_probe(struct device *device,
+ 	priv->device = device;
+ 	priv->dev = ndev;
+ 
+-	priv->wol_resume_reset = true;
+-
+ 	for (i = 0; i < MTL_MAX_RX_QUEUES; i++)
+ 		u64_stats_init(&priv->xstats.rxq_stats[i].napi_syncp);
+ 	for (i = 0; i < MTL_MAX_TX_QUEUES; i++) {
+@@ -8080,14 +8063,12 @@ int stmmac_resume(struct device *dev)
+ 	}
+ 
+ 	rtnl_lock();
+-	priv->wol_resume_reset = !device_may_wakeup(priv->device) ||
+-				 !priv->plat->pmt;
+-	phylink_resume(priv->phylink);
+-	if (device_may_wakeup(priv->device) && !priv->plat->pmt)
+-		phylink_speed_up(priv->phylink);
+-	rtnl_unlock();
+ 
+-	rtnl_lock();
++	/* Prepare the PHY to resume, ensuring that its clocks which are
++	 * necessary for the MAC DMA reset to complete are running
++	 */
++	phylink_prepare_resume(priv->phylink);
++
+ 	mutex_lock(&priv->lock);
+ 
+ 	stmmac_reset_queues_param(priv);
+@@ -8101,7 +8082,6 @@ int stmmac_resume(struct device *dev)
+ 		rtnl_unlock();
+ 		return ret;
+ 	}
+-	priv->wol_resume_reset = true;
+ 
+ 	stmmac_init_coalesce(priv);
+ 	stmmac_set_rx_mode(ndev);
+@@ -8111,6 +8091,15 @@ int stmmac_resume(struct device *dev)
+ 	stmmac_enable_all_dma_irq(priv);
+ 
+ 	mutex_unlock(&priv->lock);
++
++	/* phylink_resume() must be called after the hardware has been
++	 * initialised because it may bring the link up immediately in a
++	 * workqueue thread, which will race with initialisation.
++	 */
++	phylink_resume(priv->phylink);
++	if (device_may_wakeup(priv->device) && !priv->plat->pmt)
++		phylink_speed_up(priv->phylink);
++
+ 	rtnl_unlock();
+ 
+ 	netif_tx_lock_bh(ndev);

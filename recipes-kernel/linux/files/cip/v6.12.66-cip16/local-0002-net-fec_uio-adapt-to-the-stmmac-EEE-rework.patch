@@ -1,0 +1,47 @@
+From 030c6c81012509f37ea01fba4794fc9f7cfe718a Mon Sep 17 00:00:00 2001
+From: Wade Lin <varyccgo@gmail.com>
+Date: Mon, 28 Dec 2026 09:07:52 +0000
+Subject: [PATCH] net: fec_uio: adapt to the stmmac EEE rework
+
+The stmmac EEE rework in v6.12.66 removes priv->tx_lpi_enabled and
+changes how EEE is set up. NXP's fec_uio.c has its own copy of the
+stmmac link callbacks and still uses the old members, so it does not
+build.
+
+Only set the EEE PHY link status in the link callbacks, as NXP
+lf-6.18.y does.
+---
+ drivers/net/ethernet/freescale/fec_uio.c | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/net/ethernet/freescale/fec_uio.c b/drivers/net/ethernet/freescale/fec_uio.c
+index 6e1a3a61e8f0..16e427fdf8d7 100644
+--- a/drivers/net/ethernet/freescale/fec_uio.c
++++ b/drivers/net/ethernet/freescale/fec_uio.c
+@@ -291,10 +291,8 @@ static void stmmac_mac_link_down(struct phylink_config *config,
+ 	struct stmmac_priv *priv = netdev_priv(to_net_dev(config->dev));
+ 
+ 	stmmac_mac_set(priv, priv->ioaddr, false);
+-	priv->eee_active = false;
+-	priv->tx_lpi_enabled = false;
+-	priv->eee_enabled = stmmac_eee_init(priv);
+-	stmmac_set_eee_pls(priv, priv->hw, false);
++	if (priv->dma_cap.eee)
++		stmmac_set_eee_pls(priv, priv->hw, false);
+ 
+ 	if (priv->dma_cap.fpesel)
+ 		stmmac_fpe_link_state_handle(priv, false);
+@@ -396,12 +394,8 @@ static void stmmac_mac_link_up(struct phylink_config *config,
+ 	writel(ctrl, priv->ioaddr + MAC_CTRL_REG);
+ 
+ 	stmmac_mac_set(priv, priv->ioaddr, true);
+-	if (phy && priv->dma_cap.eee) {
+-		priv->eee_active = phy_init_eee(phy, 0) >= 0;
+-		priv->eee_enabled = stmmac_eee_init(priv);
+-		priv->tx_lpi_enabled = priv->eee_enabled;
++	if (priv->dma_cap.eee)
+ 		stmmac_set_eee_pls(priv, priv->hw, true);
+-	}
+ 
+ 	if (priv->dma_cap.fpesel)
+ 		stmmac_fpe_link_state_handle(priv, true);

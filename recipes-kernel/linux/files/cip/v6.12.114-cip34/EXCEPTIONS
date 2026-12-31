@@ -1,0 +1,8 @@
+# action commit patch reason
+refresh 0fb48179f7a1 0456-optee-sync-secure-world-ABI-headers.patch Context changed by NXP; merged by git 3-way
+skip ad9a3246e76b 0742-drm-renesas-rz-du-mipi_dsi-fix-kernel-panic-when-reb.patch Already applied (git am -3: No changes): d4e5e82b4bc5 drm: renesas: rz-du: mipi_dsi: fix kernel panic when rebo
+skip 54edf06357a9 0106-xdp-xsk-constify-read-only-arguments-of-some-static-.patch Already in the vendor base: NXP 06f1fd114c2e is the same upstream change.
+adapt 2ccbf4457812 0410-pmdomain-imx8m-blk-ctrl-Serialize-power-on-off-acros.patch NXP checks for fused modules and adds includes at the same places; keep both.
+adapt 20a4a45ee35f 0751-syscore-Pass-context-data-to-callbacks.patch NXP registers the GPCv2 callbacks only without the i.MX8MQ workaround (kept) and has its own syscore user in scu-pd.c; convert it too, as in lf-6.18.y. For irq-renesas-rzg2l.c use the CIP merge result.
+local - local-0001-net-enetc-Pass-the-descriptor-options-to-xsk_buff_ge.patch The NXP AF_XDP zero-copy path calls a helper that got a new argument in CIP.
+local - local-0002-video-fbdev-mxc-Use-fb_set_var_from_user.patch CIP no longer exports fbcon_update_vcs(), which the NXP i.MX6 framebuffer drivers called.

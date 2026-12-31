@@ -1,0 +1,7 @@
+# action commit patch reason
+adapt 76c35d0b0388 0141-spi-spi-nxp-fspi-enable-runtime-pm-for-fspi.patch NXP already had its own runtime PM; use the CIP flow (init flag, suspend and resume) and keep the other NXP changes, as in lf-6.18.y.
+refresh b3fe1ea3eebf 0142-spi-nxp-fspi-Use-reinit_completion-for-repeated-oper.patch Context changed by NXP; merged by git 3-way
+adapt c1f0f2995e97 0229-ASoC-SOF-compress-return-the-configured-codec-from-g.patch NXP sets posn_offset at the same place; keep both lines.
+adapt 084046d1411e 0303-arm64-dts-imx8qxp-mek-switch-Type-C-connector-power-.patch NXP moved the connector node to imx8x-mek.dtsi; the same change is applied there.
+skip 07d3611389ba 0375-reset-replace-boolean-parameters-with-flags-paramete.patch Not applicable as is: CIP resolved the conflict by hand in merge f3efee79d215; cip-replay.sh stops here on plain CIP too. CIP had this change before the merge; the files are already identical to v6.12.92-cip25.
+skip 350e27538669 0376-reset-Add-devres-helpers-to-request-pre-deasserted-r.patch Already applied (git am -3: No changes): b4662e93af7b reset: Add devres helpers to request pre-deasserted reset

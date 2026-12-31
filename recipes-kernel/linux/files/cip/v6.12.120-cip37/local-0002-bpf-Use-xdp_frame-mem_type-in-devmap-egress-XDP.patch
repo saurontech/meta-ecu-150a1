@@ -1,0 +1,25 @@
+From cbb18c1394038e9133cab6609693357bfcbb2494 Mon Sep 17 00:00:00 2001
+From: Wade Lin <varyccgo@gmail.com>
+Date: Mon, 28 Dec 2026 19:42:09 +0000
+Subject: [PATCH] bpf: Use xdp_frame::mem_type in devmap egress XDP
+
+"bpf: Use the frame mem type in devmap egress XDP" copies xdpf->mem.
+The NXP tree has "xdp: get rid of xdp_frame::mem.id", which leaves only
+mem_type in struct xdp_frame. Copy the type, as cpumap does.
+---
+ kernel/bpf/devmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
+index 368c9d50aa8b..41ced624ac57 100644
+--- a/kernel/bpf/devmap.c
++++ b/kernel/bpf/devmap.c
+@@ -348,7 +348,7 @@ static int dev_map_bpf_prog_run(struct bpf_prog *xdp_prog,
+ 
+ 		xdp_convert_frame_to_buff(xdpf, &xdp);
+ 		xdp.txq = &txq;
+-		rxq.mem = xdpf->mem;
++		rxq.mem.type = xdpf->mem_type;
+ 		xdp.rxq = &rxq;
+ 
+ 		act = bpf_prog_run_xdp(xdp_prog, &xdp);

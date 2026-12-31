@@ -1,0 +1,18 @@
+From b407c2d2afafd37ec708524845f9c7ccbdf865ce Mon Sep 17 00:00:00 2001
+From: Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>
+Date: Fri, 18 Dec 2026 11:58:16 +0900
+Subject: [PATCH 1149/1149] CIP: Bump version suffix to -cip38 after merge from
+ stable
+
+Signed-off-by: Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>
+---
+ localversion-cip | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/localversion-cip b/localversion-cip
+index cef31af38711..a096d473b8fb 100644
+--- a/localversion-cip
++++ b/localversion-cip
+@@ -1 +1 @@
+--cip37
++-cip38

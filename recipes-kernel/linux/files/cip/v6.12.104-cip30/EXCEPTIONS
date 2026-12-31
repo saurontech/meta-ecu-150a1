@@ -1,0 +1,2 @@
+# action commit patch reason
+adapt 2ea575b954fd 0108-net-phylink-put-link_gpio-if-phylink_create-fails.patch NXP adds a branch for MLO_AN_PHY between the changed lines; keep it and use the CIP error paths.

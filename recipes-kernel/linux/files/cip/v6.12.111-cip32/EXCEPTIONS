@@ -1,0 +1,19 @@
+# action commit patch reason
+refresh 444216dacdbe 0325-xdp-fix-zero-copy-frame-layout.patch Context changed by NXP; merged by git 3-way
+refresh 2bef922769a3 0440-thermal-drivers-qoriq-Disable-clock-on-resume-failur.patch Context changed by NXP; merged by git 3-way
+skip 520d4d884c60 0606-media-nxp-imx8-isi-Correct-color-map-between-V4L2-an.patch Already applied (git am -3: No changes): 7fcabf7c32f0 LF-14708: media: nxp: imx8-isi: add input missing formats
+refresh bc7f72a67368 0742-ARM-imx-fix-device_node-refcount-leak-in-imx_src_ini.patch Context changed by NXP; merged by git 3-way
+refresh b166bb79b7ef 1323-cpufreq-imx6q-fix-out-of-bounds-write-when-probed-mo.patch Context changed by NXP; merged by git 3-way
+skip eff74c8f1a43 1783-pinctrl-renesas-rzg2l-Handle-RZ-V2H-P-IOLH-configura.patch Already applied (git am -3: No changes)
+refresh 706e5f878321 1787-tee-optee-Allow-MT_NORMAL_TAGGED-shared-memory.patch Context changed by NXP; merged by git 3-way
+skip 2c2e25a864f1 1827-clk-renesas-cpg-mssr-Add-number-of-clock-cells-check.patch Already applied (git am -3: No changes): 18faee1a81dd clk: renesas: cpg-mssr: Add number of clock cells check
+refresh 01536d2479e8 1885-bitfield-wire-__bf_shf-to-__builtin_ctzll.patch Context changed by NXP; merged by git 3-way
+adapt 981686f41377 0295-iommu-arm-smmu-v3-Manage-teardown-with-devm.patch NXP adds a resume argument to arm_smmu_device_reset(); keep it with the CIP teardown.
+skip 1f0e7c17ab9d 0743-ARM-imx-fix-device_node-refcount-leaks-in-imx7_src_i.patch Not applicable as is: NXP reverted the i.MX7D SMP support, so imx7_src_init() does not exist here.
+skip 1aaa7c82801f 1012-arm64-dts-imx8-ss-audio-Fix-LPCG-clock-indices-for-A.patch Not applicable as is: NXP's LPCG nodes use bit-offset with one clock each, so index 0 is already right for ASRC0; the CIP numbers belong to clock-indices.
+adapt f35ca0b5c328 1796-ASoC-fsl-asoc-card-reduce-WM8904-PLL-ratio-to-meet-f.patch NXP also uses this PLL ratio for S20_3LE; keep that format with the CIP per-codec ratio.
+skip b0ce13da48ed 1834-watchdog-imx7ulp_wdt-Keep-WDOG-running-until-A55-ent.patch Already in the vendor base: NXP LF-16429 (54b32468c43b) has the same change.
+skip 40fb7015e457 1960-mmc-renesas_sdhi-Add-OF-entry-for-RZ-G2N-SoC.patch Not applicable as is: CIP resolved the conflict by hand in merge b42e392afddd; cip-replay.sh stops here on plain CIP too. CIP already had this entry; the file is identical to v6.12.111-cip32.
+skip e281fda87c02 1963-mmc-renesas_sdhi-Add-OF-entry-for-RZ-G2E-SoC.patch Already applied (git am -3: No changes): 4f33d352f080 mmc: renesas_sdhi: Add OF entry for RZ/G2E SoC
+adapt abea361a11e4 1985-dpaa2-switch-rework-FDB-management-on-the-bridge-lea.patch NXP adds LAG support here but has the same FDB leak; add the CIP last-user check to the NXP leave path, and free the old FDB when the port moves to the FDB of its bond.
+adapt f4ceb8e3d6d5 1986-dpaa2-switch-fix-the-error-path-in-dpaa2_switch_rx.patch NXP reads the ingress port from a local flc variable; keep it with the CIP error path.

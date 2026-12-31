@@ -1,0 +1,17 @@
+# action commit patch reason
+refresh 2a4d9e2234c3 1282-dmaengine-sh-rz-dmac-Move-interrupt-request-after-ev.patch Context changed by NXP; merged by git 3-way
+skip 32cbbcc50404 0150-pwm-imx27-Fix-variable-truncation-in-.apply.patch Not applicable as is: NXP has its own PWM FIFO workaround without the period_us calculation that overflowed.
+adapt 223006f9f528 0422-PCI-qcom-Set-max-OPP-before-DBI-access-during-resume.patch NXP has the root port reset function at the same place; keep both functions.
+adapt 06308575b693 0444-dmaengine-imx-sdma-Refine-spba-bus-searching-in-prob.patch NXP searched for the spba-bus with the same parent in a loop; use the CIP lookup, as in lf-6.18.y.
+adapt ed649de54758 0548-dpaa2-switch-do-not-accept-VLAN-uppers-while-bridged.patch NXP adds a LAG branch at the same place; keep both branches.
+skip cfbc6e9b84dc 0629-net-enetc-check-the-number-of-BDs-needed-for-xdp_fra.patch Not applicable as is: NXP writes the frames straight into the TX ring and checks the free entries, so the fixed array this patch protects is gone; same in lf-6.18.y.
+skip c498928f8565 1036-pmdomain-imx-Fix-i.MX8MP-VC8000E-power-up-sequence.patch Already in the vendor base: NXP gates the same clock bit during VC8000E power up with imx8mp_vpu_h1_power_notifier(); lf-6.18.y keeps that and does not add this flag.
+adapt b20f1483f2c9 1098-media-nxp-imx8-isi-use-devm_pm_runtime_enable-to-sim.patch NXP also powers up the ISI during probe; keep that and use devm_pm_runtime_enable(), as in lf-6.18.y.
+adapt 680eecc850d3 1431-dpaa2-switch-put-MAC-endpoint-device-on-disconnect.patch NXP attaches its MAC driver at the same place; keep it and drop the device reference after it.
+adapt e23e4a3b9dfd 1432-dpaa2-eth-put-MAC-endpoint-device-on-disconnect.patch NXP attaches its MAC driver at the same place; keep it and drop the device reference after it.
+adapt b90b52308bf3 1506-drm-rockchip-cdn-dp-add-missing-check-in-cdn_dp_conf.patch NXP moved this function to the cadence bridge driver; the same missing check is added there.
+adapt f04ec9860542 1569-media-nxp-imx8-isi-Add-missing-v4l2_subdev_cleanup-i.patch NXP frees its input streams at the same place; keep both calls, as in lf-6.18.y.
+refresh c0c8a8a7b3fb 1570-media-nxp-imx8-isi-Clean-up-already-initialized-pipe.patch Context changed by NXP; merged by git 3-way
+adapt 885ee4d244fd 1573-media-nxp-imx8-isi-Fix-scale-factor-calculation-for-.patch NXP already rounds up the same way; take the CIP lines, only the comment differs.
+adapt 1c44c262a0c2 1762-gpu-Move-DRM-buddy-allocator-one-level-up-part-two.patch NXP adds arm/ and moves ipu-v3 to imx/ in this Makefile; keep that with the CIP change, as in lf-6.18.y.
+adapt 37f93f895117 1830-gpu-Fix-uninitialized-buddy-for-built-in-drivers.patch NXP adds arm/ and moves ipu-v3 to imx/ in this Makefile; keep that with the CIP change, as in lf-6.18.y.

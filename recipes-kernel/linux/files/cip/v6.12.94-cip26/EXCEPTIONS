@@ -1,0 +1,3 @@
+# action commit patch reason
+adapt ea376316e242 0121-arm64-io-Rename-ioremap_prot-to-__ioremap_prot.patch NXP's ioremap_cache_ns() in asm/io.h and in the DPIO driver also passes kernel memory types; both use __ioremap_prot() now, as in lf-6.18.y.
+adapt d7fdb5d7d5a7 0382-arm64-tlb-Optimize-ARM64_WORKAROUND_REPEAT_TLBI.patch Keep NXP's i.MX8QM TLB workaround (TKT340553); the other paths use __tlbi_sync_s1ish(), as in lf-6.18.y.

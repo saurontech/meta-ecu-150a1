@@ -1,0 +1,5 @@
+# action commit patch reason
+skip 869eb255e499 0167-can-rcar_canfd-change-the-initializing-flow-for-cloc.patch Not applicable as is: CIP resolved the conflict by hand in merge 9a1ff4632185; cip-replay.sh stops here on plain CIP too. CIP already had a newer version of this driver; the file is identical to v6.12.108-cip31.
+adapt 1b505b2ca29e 0229-net-stmmac-simplify-phylink_suspend-and-phylink_resu.patch NXP also switches the pins and sets a wake-up flag here; keep both with the simplified CIP calls.
+adapt 0ef4387e8901 0230-net-stmmac-address-non-LPI-resume-failures-properly.patch CIP calls phylink_resume() after the hardware setup, so NXP's wait for the wake-up reset is not needed any more; removed as in lf-6.18.y.
+adapt 74456843f18b 0244-PCI-host-generic-Fix-NULL-pointer-dereference-on-32-.patch NXP includes pci-host-common.h next to the removed structure; keep the include, as in lf-6.18.y.

@@ -1,0 +1,2 @@
+# action commit patch reason
+skip 271c969f0118 0331-clk-imx-imx8-acm-fix-flags-for-acm-clocks.patch Already in the vendor base: NXP sets the same flag in e8d8e2b3dbca (LF-15021-1); only the line break differs.

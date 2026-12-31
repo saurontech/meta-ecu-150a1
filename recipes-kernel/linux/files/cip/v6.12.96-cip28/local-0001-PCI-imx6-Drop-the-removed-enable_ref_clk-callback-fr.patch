@@ -1,0 +1,27 @@
+From eba5dd006b8ce1e6b9976551ead7de015a13c8ff Mon Sep 17 00:00:00 2001
+From: Wade Lin <varyccgo@gmail.com>
+Date: Mon, 28 Dec 2026 13:43:29 +0000
+Subject: [PATCH] PCI: imx6: Drop the removed enable_ref_clk callback from
+ i.MX6SX EP
+
+"PCI: imx6: Fix IMX6SX_GPR12_PCIE_TEST_POWERDOWN handling" removed
+imx6sx_pcie_enable_ref_clk() and handles the bit in
+imx6sx_pcie_core_reset(). The i.MX6SX endpoint entry added by NXP uses
+the same core_reset callback, so drop its enable_ref_clk callback too.
+NXP lf-6.18.y has the same entry without the callback.
+---
+ drivers/pci/controller/dwc/pci-imx6.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 9ed66308cda6..76a8f90915bd 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -2232,7 +2232,6 @@ static const struct imx_pcie_drvdata drvdata[] = {
+ 		.mode_mask[0] = IMX6Q_GPR12_DEVICE_TYPE,
+ 		.epc_features = &imx6q_pcie_epc_features,
+ 		.init_phy = imx6sx_pcie_init_phy,
+-		.enable_ref_clk = imx6sx_pcie_enable_ref_clk,
+ 		.core_reset = imx6sx_pcie_core_reset,
+ 	},
+ 	[IMX6QP_EP] = {

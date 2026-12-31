@@ -1,0 +1,21 @@
+# action commit patch reason
+refresh 94f4b76832c2 0205-remoteproc-imx_dsp_rproc-Add-support-of-recovery-and.patch Context changed by NXP; merged by git 3-way
+refresh 24d253457b30 0530-serial-Switch-back-to-struct-platform_driver-remove.patch Context changed by NXP; merged by git 3-way
+refresh 0e82c305eb18 0663-arm64-dts-imx93-14x14-evk-fix-reserved-memory-node-n.patch Context changed by NXP; merged by git 3-way
+refresh 52ab2084eab5 0664-arm64-dts-imx93-9x9-qsb-fix-reserved-memory-node-nam.patch Context changed by NXP; merged by git 3-way
+refresh 290573ccce22 0739-crypto-tcrypt-Avoid-reading-req-base-after-submissio.patch Context changed by NXP; merged by git 3-way
+refresh aaa69b76a8bc 1424-net-phy-realtek-use-string-choices-helpers.patch Context changed by NXP; merged by git 3-way
+refresh 0f8b16067992 2323-mmc-sdhci-esdhc-imx-map-unsupported-driver-type-to-T.patch Context changed by NXP; merged by git 3-way
+skip da991cf211bb 0084-hwmon-tmp108-Add-helper-function-tmp108_common_probe.patch Not applicable as is: CIP resolved the conflict by hand in merge 0a62e89dfa3f; cip-replay.sh stops here on plain CIP too. CIP already had this helper.
+refresh 372f31327344 0085-hwmon-tmp108-Fix-initial-conversion-delay-and-wait-u.patch Context changed by NXP; merged by git 3-way
+adapt 267da60b7157 0146-regulator-fixed-reject-incompatible-platform-devices.patch NXP adds an include at the same place; keep both.
+adapt ebe919a74425 0660-arm64-dts-imx8dxl-evk-fix-reserved-memory-node-names.patch The NXP nodes already use the names the remoteproc driver expects; only the shared buffer needed the new name.
+adapt bd80cb60679c 0661-arm64-dts-imx8qm-mek-fix-reserved-memory-node-names-.patch The NXP nodes already use the names the remoteproc driver expects; only the shared buffer needed the new name.
+adapt 65e56ffa938f 1425-net-phy-realtek-disable-PHY-mode-EEE.patch NXP (LF-11598) also controls the clock output of RTL8211FVD, which has no PHYCR2; keep that and take the CIP change for the rest.
+refresh bd1cab291974 1426-net-phy-realtek-Add-support-for-WOL-magic-packet-on-.patch Context changed by NXP; merged by git 3-way
+adapt 5b5d5f0905fd 1427-net-phy-realtek-add-RTL8211F-register-defines.patch NXP (LF-11598) also controls the clock output of RTL8211FVD, which has no PHYCR2; keep that and take the CIP change for the rest.
+adapt a4fc6eabf46a 1428-net-phy-realtek-Avoid-PHYCR2-access-if-PHYCR2-not-pr.patch NXP (LF-11598) also controls the clock output of RTL8211FVD, which has no PHYCR2; keep that and take the CIP change for the rest.
+adapt ff07f1e19179 1429-net-phy-realtek-create-rtl8211f_config_rgmii_delay.patch NXP (LF-11598) also controls the clock output of RTL8211FVD, which has no PHYCR2; keep that and take the CIP change for the rest.
+skip ea3964844d40 2183-serial-sh-sci-Unregister-UART-on-sysfs-setup-failure.patch Not applicable as is: CIP resolved the conflict by hand in merge 0a62e89dfa3f; cip-replay.sh stops here on plain CIP too. The change comes with the local patch that syncs the file to the tag.
+local - local-0001-serial-sh-sci-Sync-with-v6.12.120-cip37.patch CIP resolved a conflict in this file by hand in merge 0a62e89dfa3f; make the file identical to v6.12.120-cip37.
+local - local-0002-bpf-Use-xdp_frame-mem_type-in-devmap-egress-XDP.patch NXP replaced xdp_frame::mem by mem_type, so the CIP line does not compile.

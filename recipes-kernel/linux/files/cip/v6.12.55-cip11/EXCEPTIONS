@@ -1,0 +1,8 @@
+# action commit patch reason
+skip 016219d54c90 0064-arm64-dts-imx95-Correct-the-lpuart7-and-lpuart8-srci.patch Already applied (git am -3: No changes): c1d1347c9184 arm64: dts: imx95: correct the lpuart7 and lpuart8 srcid
+skip 2c988e1f9df0 0285-Input-atmel_mxt_ts-allow-reset-GPIO-to-sleep.patch Already applied (git am -3: No changes): e2ccb7079ac4 LF-14550: drivers: touchscreen: Fix kernel warning in atm
+skip cb7a1f5e2930 0466-mmc-core-SPI-mode-remove-cmd7.patch Already applied (git am -3: No changes): b1f6a011b301 mmc: core: SPI mode remove cmd7
+skip 99141fc03c22 0467-mmc-mmc_spi-multiple-block-read-remove-read-crc-ack.patch Already applied (git am -3: No changes): aeae1b3fc651 mmc: mmc_spi: multiple block read remove read crc ack
+refresh 2fad3c11066c 0476-PCI-ERR-Fix-uevent-on-failure-to-recover.patch Context changed by NXP; merged by git 3-way
+adapt f0b75b4caaaf 0604-media-nxp-imx8-isi-Drop-unused-argument-to-mxc_isi_c.patch NXP only chains a channel when it is not in bypass mode (592e0834d9f8, LF-14772: media: imx8-isi: Add 4K support when bypass ISI channel). Keep NXP's conditions, and keep bypass declared at function scope in mxc_isi_m2m_streamon() because NXP's condition uses it; only drop the unused argument, also in NXP's own caller in the m2m resume path. NXP lf-6.18.y has the same signature.
+adapt e8b5f4d80775 0605-media-nxp-imx8-isi-m2m-Fix-streaming-cleanup-on-rele.patch Upstream moves the streamon/streamoff logic into the vb2 prepare_streaming/unprepare_streaming callbacks. Remove NXP's old functions as upstream does, and carry NXP's no-chaining-in-bypass condition (592e0834d9f8, LF-14772) over to the new mxc_isi_m2m_vb2_prepare_streaming(), with bypass declared at function scope.

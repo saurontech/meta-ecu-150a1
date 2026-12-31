@@ -1,0 +1,27 @@
+From cbd7e8c4ea69d9ee3cea9bc333c4abd90784161d Mon Sep 17 00:00:00 2001
+From: Wade Lin <varyccgo@gmail.com>
+Date: Mon, 28 Dec 2026 17:18:29 +0000
+Subject: [PATCH] net: enetc: Pass the descriptor options to
+ xsk_buff_get_metadata()
+
+"xsk: honor XDP_TX_METADATA in zero-copy path" added the descriptor
+options to xsk_buff_get_metadata(), so that metadata is only read when
+the descriptor asks for it. The NXP zero-copy Tx path uses the helper too.
+---
+ drivers/net/ethernet/freescale/enetc/enetc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c b/drivers/net/ethernet/freescale/enetc/enetc.c
+index 4b1f61ea33b5..05ee8159f8c9 100644
+--- a/drivers/net/ethernet/freescale/enetc/enetc.c
++++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+@@ -2769,7 +2769,8 @@ static void enetc_xsk_descs_to_tx_ring(struct enetc_bdr *tx_ring,
+ 			first_txbd = txbd;
+ 			frm_len = tx_swbd->len;
+ 
+-			meta = xsk_buff_get_metadata(pool, xsk_descs[j].addr);
++			meta = xsk_buff_get_metadata(pool, xsk_descs[j].addr,
++						     xsk_descs[j].options);
+ 			if (!meta)
+ 				goto no_metadata_req;
+ 

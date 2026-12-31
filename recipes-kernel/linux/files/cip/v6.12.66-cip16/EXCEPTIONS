@@ -1,0 +1,15 @@
+# action commit patch reason
+skip 08c37829c01f 0151-net-enetc-do-not-transmit-redirected-XDP-frames-when.patch Already applied (git am -3: No changes): 52ae2c9dd115 LF-16456 net: enetc: do not transmit redirected XDP frame
+refresh 47c4976513f1 0192-ASoC-ak4458-remove-the-reset-operation-in-probe-and-.patch Context changed by NXP; merged by git 3-way
+refresh ebdbe19336f2 0628-ASoC-renesas-rz-ssi-Fix-rz_ssi_priv-hw_params_cache-.patch Context changed by NXP; merged by git 3-way
+adapt fd750d686674 0184-mmc-sdhci-esdhc-imx-add-alternate-ARCH_S32-dependenc.patch NXP had added SOC_S32V234 to the dependency. That option exists only inside ARCH_S32, which the CIP version covers, so use the CIP text, as in lf-6.18.y.
+skip f8bb150f228f 0336-pinctrl-renesas-rzg2l-Fix-ISEL-restore-on-resume.patch Not applicable as is: CIP resolved the conflict by hand in merge 0c445ff8b3fb; cip-replay.sh stops here on plain CIP too. The local patch for pinctrl-rzg2l.c in this folder contains the change.
+adapt b7ef6b263cf9 0489-media-amphion-Cancel-message-work-before-releasing-t.patch Context: NXP releases its memory usage recorder at the same place (80e08f287829, LF-16292). Move the core release after it, as in lf-6.18.y.
+adapt ce6f2d63edcd 0636-media-amphion-Add-a-frame-flush-mode-for-decoder.patch NXP has the same feature under another module parameter name (170abf74ca87, LF-13889-2, frame_flush_mode). Use the CIP version, so the parameter is now low_latency, as in lf-6.18.y; it is still off by default.
+adapt 527a73d111a6 0638-media-amphion-Remove-vpu_vb_is_codecconfig.patch NXP had already removed one of the checks in the VC1 sequence header code (1b9789ebd716, LF-15923); keep NXP's order there. The rest is unchanged and no user of the function is left.
+skip 3e458210ee2c 0740-arm64-dts-add-off-on-delay-us-for-usdhc2-regulator.patch Already in the vendor base: the usdhc2 regulator in NXP's imx8qm-mek.dts has off-on-delay-us = <4800>.
+adapt 97fdde3189b6 0743-arm64-dts-imx8qm-ss-dma-correct-the-dma-channels-of-.patch NXP already uses these channels, written as a plain 1 instead of FSL_EDMA_RX. Take the CIP text; the values do not change. Also add the include of dt-bindings/dma/fsl-edma.h to imx8-ss-dma.dtsi, which NXP does not have but CIP and lf-6.18.y do.
+adapt de77d2cd178a 0771-net-enetc-fix-build-warning-when-PAGE_SIZE-is-greate.patch NXP's macros take the page order (897ff4adc024, LF-16411). Apply the same limit of 0xffff to them.
+local - local-0001-pinctrl-renesas-rzg2l-sync-with-v6.12.66-cip16.patch CIP resolved a conflict in this file by hand in merge 0c445ff8b3fb; make the file identical to v6.12.66-cip16.
+local - local-0002-net-fec_uio-adapt-to-the-stmmac-EEE-rework.patch Build fix: the stmmac EEE rework in this folder removes priv->tx_lpi_enabled, which NXP's fec_uio.c uses. Same code as in lf-6.18.y.
+local - local-0003-ASoC-ak4458-keep-the-reset-around-NXP-s-codec-check-.patch 0192 was merged automatically but removes the reset release that NXP's codec check in probe needs. Restore it; NXP's code is balanced. Same as lf-6.18.y.

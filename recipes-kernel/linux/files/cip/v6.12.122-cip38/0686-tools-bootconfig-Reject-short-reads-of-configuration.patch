@@ -1,0 +1,44 @@
+From 9abf8b554368319668e41a64a1f37a89f49a73cb Mon Sep 17 00:00:00 2001
+From: Zhu Jun <zhujun2@cmss.chinamobile.com>
+Date: Fri, 20 Nov 2026 14:19:12 +0800
+Subject: [PATCH 0686/1149] tools/bootconfig: Reject short reads of
+ configuration data
+
+commit a33ffa8462808547aef24ca557451411d4ce2efc upstream.
+
+load_xbc_fd() places the terminator at the requested size even when
+read() returns less. Its initrd caller then computes a checksum over
+bytes that were never read, while the plain file callers can parse a
+partial configuration. Reject a short read and release the allocated
+buffer on both read failure paths.
+
+Link: https://lore.kernel.org/all/20261120061912.98156-1-zhujun2@cmss.chinamobile.com/
+
+Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ tools/bootconfig/main.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 0c73eacd8c1e..fc63177117c1 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -162,8 +162,12 @@ static int load_xbc_fd(int fd, char **buf, int size)
+ 		return -ENOMEM;
+ 
+ 	ret = read(fd, *buf, size);
+-	if (ret < 0)
+-		return -errno;
++	if (ret != size) {
++		ret = ret < 0 ? -errno : -EIO;
++		free(*buf);
++		*buf = NULL;
++		return ret;
++	}
+ 	(*buf)[size] = '\0';
+ 
+ 	return ret;

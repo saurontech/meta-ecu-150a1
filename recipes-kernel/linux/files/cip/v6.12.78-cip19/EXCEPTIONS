@@ -1,0 +1,7 @@
+# action commit patch reason
+refresh 3f185e069d5c 0011-arm64-defconfig-Enable-RZ-T2H-RZ-N2H-ADC-driver.patch Context changed by NXP; merged by git 3-way
+refresh fd5614763805 0227-xsk-Get-rid-of-xdp_buff_xsk-xskb_list_node.patch Context changed by NXP; merged by git 3-way
+refresh bf56bae0e5ec 0228-xsk-s-free_list_node-list_node.patch Context changed by NXP; merged by git 3-way
+adapt dcba62d4fade 0275-net-stmmac-Fix-error-handling-in-VLAN-add-and-delete.patch Context: NXP starts the PHY around the filter removal when the interface is down (eedd4a93749a, LF-3319). Keep that and apply the CIP rollback around it, as in lf-6.18.y.
+adapt a0563931c028 0794-mtd-spi-nor-core-avoid-odd-length-address-reads-on-8.patch NXP has an earlier version of the same change (LF-15787) with an extra check that cannot trigger. Remove the check, so the function is the same as in CIP and lf-6.18.y.
+adapt 246bbe3ee76f 0795-mtd-spi-nor-core-avoid-odd-length-address-writes-in-.patch NXP has an earlier version of the same change (LF-15787) with an extra check that cannot trigger. Remove the check, so the function is the same as in CIP and lf-6.18.y.
